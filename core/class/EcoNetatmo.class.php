@@ -1,6 +1,6 @@
 <?php
 
-// Last Modified : 2026/11/20 18:56:55
+// Last Modified : 2026/12/12 18:17:26
 
 /*
  * Copyright (C) 2026 Bernard Dandrea
@@ -274,8 +274,8 @@ class EcoNetatmo extends eqLogic
                             foreach ($measures['value'] as $value) {
                                 log::add(__CLASS__, 'info', $this->getLogicalId() . ' ' . $this->getName() . ' : ' .  $x . ' ' . __('début', __FILE__) . ' ' . date('Y-m-d H:i:s', $beg_time)  . ' (' . $beg_time . ')' . ' ' . __('valeur', __FILE__) . ' ' . $value[0]);
                                 if ($value[0] != 0) {
-                                    $eqLogic = $_cmd->getEqlogic();
-                                    $eqLogic->checkAndUpdateCmd($_cmd, $value[0], date('Y-m-d H:i:s', $beg_time));
+                                    $eqLogic = $cmd->getEqlogic();
+                                    $eqLogic->checkAndUpdateCmd($cmd, $value[0], date('Y-m-d H:i:s', $beg_time));
                                 }
                                 $last_update = $beg_time;
                                 $beg_time += $step_time;
